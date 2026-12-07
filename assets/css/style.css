@@ -443,3 +443,10 @@ details p { margin: 0 0 18px; color: var(--muted); }
 @media (min-width: 821px) {
   .tabs.roles { flex-wrap: wrap; overflow: visible; border-radius: 24px; }
 }
+
+/* ---------- Dua paket: Template dan Custom ---------- */
+.plans-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; margin-inline: auto; gap: 24px; }
+.plans-2 .btn-light:hover { background: var(--mark); color: var(--ink); }
+.plans-note { max-width: 860px; margin: 22px auto 0; text-align: center; color: var(--muted); font-size: 0.95rem; }
+.plans-note a { color: var(--primary); font-weight: 700; }
+@media (max-width: 600px) { .plans-2 { grid-template-columns: 1fr; } .plans-note { text-align: left; } }

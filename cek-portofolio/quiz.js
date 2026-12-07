@@ -128,14 +128,14 @@
     });
 
     var needStory = per.cerita.got < per.cerita.max;
-    var pkg = score >= 80 && !needStory ? 'Basic' : 'Serius';
+    var pkg = 'Template';
     var rec = $('rec'); rec.innerHTML = '';
     var h2 = document.createElement('h2');
-    h2.textContent = pkg === 'Serius' ? 'Mau dibantu membereskannya?' : 'Mau tampil lebih rapi lagi?';
+    h2.textContent = needStory ? 'Mau dibantu membereskannya?' : 'Mau tampil lebih rapi lagi?';
     var p = document.createElement('p');
-    p.textContent = pkg === 'Serius'
-      ? 'Paket Serius Jejak Karya membuatkan website portofolio interaktif lengkap dengan 2 case study yang kami tulis dari jawabanmu. Ini menjawab kekurangan terbesar di hasil kuis kamu.'
-      : 'Paket Basic Jejak Karya mengemas karyamu yang sudah kuat dalam satu website rapi yang nyaman dibuka di HP dan laptop.';
+    p.textContent = needStory
+      ? 'Paket Template Jejak Karya (Rp150rb) mengemas karyamu dalam website rapi. Tambahkan case study (Rp100rb per case study) yang kami tulis dari jawabanmu. Ini menjawab kekurangan terbesar di hasil kuis kamu.'
+      : 'Paket Template Jejak Karya (Rp150rb) mengemas karyamu yang sudah kuat dalam satu website rapi yang nyaman dibuka di HP dan laptop.';
     var a = document.createElement('a'); a.className = 'btn btn-light'; a.target = '_blank'; a.rel = 'noopener';
     a.href = 'https://wa.me/6285156342553?text=' + encodeURIComponent('Halo Jejak Karya, skor kesiapan portofolio saya ' + score + '/100. Saya mau tanya paket ' + pkg + '.');
     a.textContent = 'Konsultasi paket ' + pkg + ' gratis';
