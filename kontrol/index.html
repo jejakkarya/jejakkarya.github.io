@@ -236,6 +236,8 @@ select{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 1
 .ev.th.th-draft{border-style:dashed;border-left-style:solid;color:var(--muted)}
 .ev.th.th-up{background:var(--ink);color:#fff;border-color:var(--ink);border-left-color:var(--mark);cursor:pointer}
 /* Reels */
+.detail-isi details{margin-top:10px}
+.detail-isi .slides{margin-top:10px}
 .slides video{width:100%;max-width:360px;aspect-ratio:9/16;border-radius:16px;background:#141826;display:block}
 .adegan .s b.t{display:block;color:var(--blue);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
 .adegan .s .vo{font-weight:700}
@@ -506,7 +508,7 @@ async function call(server,tool,input){
   if(tool==="get_values")return{payload:await api({action:"get",range:input.range})};
   if(tool==="update_values")return{payload:await api({action:"set",range:input.range,values:input.values})};
   if(tool==="append_values")return{payload:await api({action:"append",range:input.range||"Konten!A1",values:input.values})};
-  if(tool==="search_files"){const m=String(input.query).match(/parentId = '([^']+)'/);return{payload:await api({action:"files",folderId:m&&m[1],type:"image/"})};}
+  if(tool==="search_files"){const m=String(input.query).match(/parentId = '([^']+)'/);const ty=(String(input.query).match(/mimeType contains '([^']+)'/)||[])[1]||"image/";return{payload:await api({action:"files",folderId:m&&m[1],type:ty})};}
   if(tool==="download_file_content")return{payload:await api({action:"file",fileId:input.fileId})};
   throw{code:"bad_request"};
 }
@@ -801,12 +803,11 @@ async function loadSlides(x,el,btn){
     box.innerHTML=`<div class="ph">Nyari video…</div>`;
     try{
       const p=payload(await call(S_DRIVE,"search_files",{query:`parentId = '${fid}' and mimeType contains 'video/'`,excludeContentSnippets:true,pageSize:10}));
-      const fs=p?.files||[];const f=fs.find(z=>/-vo\.mp4$/i.test(z.title||z.name||""))||fs[0];if(!f){box.innerHTML=`<div class="ph">Video belum ada di folder</div>`;btn.disabled=false;return;}
-      const tanpaVO=!/-vo\.mp4$/i.test(f.title||f.name||"");
+      const fs=p?.files||[];const nm=z=>z.title||z.name||"";const f=fs.find(z=>/-final\.mp4$/i.test(nm(z)))||fs.find(z=>/-vo\.mp4$/i.test(nm(z)))||fs[0];if(!f){box.innerHTML=`<div class="ph">Video belum ada di folder</div>`;btn.disabled=false;return;}
       box.innerHTML=`<div class="ph">Ngunduh video…</div>`;
       const u=imgFromResult(await call(S_DRIVE,"download_file_content",{fileId:f.id}),"video/mp4");
       if(!u){box.innerHTML=`<div class="ph">Video gagal dimuat. Buka di Drive.</div>`;btn.disabled=false;return;}
-      imgCache[fid]=u;box.innerHTML=`<video src="${u}" controls playsinline></video>${tanpaVO?`<p class="meta">Ini versi tanpa suara. Versi pakai VO lagi dibikin otomatis (±20–40 menit), muat ulang nanti.</p>`:""}`;btn.remove();
+      imgCache[fid]=u;box.innerHTML=`<video src="${u}" controls playsinline></video>`;btn.remove();
     }catch(e){box.innerHTML=`<div class="notice bad">${esc(errText(e,S_DRIVE))}</div>`;btn.disabled=false;}
     return;
   }
@@ -1047,14 +1048,23 @@ async function moveKonten(x,date,time){
   try{await writeKonten(x,{[K.tgl]:date,[K.jam]:time});toast(date?`Dipindah ke ${fmtDate(date)} · ${time}`:"Dilepas dari jadwal");renderProduksi();}
   catch(e){x.v[K.tgl]=old[0];x.v[K.jam]=old[1];renderCal();toast(errText(e,S_SHEETS));}
 }
+function detailIsi(x){const v=x.v,fid=folderId(v[K.folder]),R=isReels(x);
+  const prev=fid?`<div class="slides" data-slides><div class="ph">Tap "${R?"Muat video":"Muat desain"}"</div></div><div class="row" style="margin-top:6px"><button class="btn ghost sm" data-a="load">${R?"Muat video":"Muat desain"}</button><a href="${esc(v[K.folder])}" target="_blank" rel="noopener" class="meta" style="align-self:center">Buka di Drive</a></div>`
+    :`<p class="meta" style="margin-top:8px">${R?"Video":"Desain"} belum dibikin.</p>`;
+  return`<div class="detail-isi">${prev}
+    ${v[K.naskah]?`<details><summary>${R?"Naskah adegan":"Naskah slide"}</summary>${R?adeganList(v[K.naskah]):slideList(v[K.naskah],x,false)}</details>`:""}
+    ${v[K.caption]?`<details><summary>Caption</summary><div class="prewrap" style="margin-top:8px">${linkify(v[K.caption])}</div></details>`:`<p class="meta">Caption belum ada.</p>`}
+    ${v[K.catatan]?`<details><summary>Catatan</summary><div class="prewrap meta" style="margin-top:8px">${esc(v[K.catatan])}</div></details>`:""}</div>`;}
 function openDetail(x){
   const v=x.v,lock=v[K.st]==="Uploaded";
   const where={"Brief siap":"Cek di Produksi → Cek brief","Desain siap":"Cek di Produksi → Cek desain","Perlu brief":"Nunggu Armin","Revisi brief":"Nunggu Armin revisi","Brief OK":"Nunggu Sasha","Revisi desain":"Nunggu Sasha revisi","Approve":"Nunggu Agent Upload","Uploaded":"Udah tayang"}[v[K.st]]||"";
   openModal(`${headHTML(x)}<p class="meta">${esc(where)}</p>
     ${v[K.link]?`<p style="margin-top:8px"><a href="${esc(v[K.link])}" target="_blank" rel="noopener">Buka post di Instagram</a></p>`:""}
+    ${detailIsi(x)}
     ${lock?"":`<div class="row"><div class="field" style="flex:1"><label for="eD">Tanggal</label><input type="date" id="eD" value="${esc(v[K.tgl])}"></div><div class="field" style="flex:1"><label for="eT">Jam</label><input type="time" id="eT" value="${esc(v[K.jam]||defaultJam())}"></div></div>`}
     <div class="row end"><button class="btn ghost" id="mNo">Tutup</button>${lock?"":`<button class="btn primary" id="mYes">Simpan jadwal</button>`}${["Brief siap","Desain siap"].includes(v[K.st])?`<a class="btn ok" href="#produksi" id="mGo">Cek sekarang</a>`:""}</div>${v[K.st]==="Approve"?`<div id="mUp">${upNowHTML(x)}</div>`:""}`);
   const mu=$("#mUp");if(mu)bindUpNow(mu);
+  const lb=$("#mBox [data-a=load]");if(lb)lb.onclick=()=>loadSlides(x,$("#mBox"),lb);
   $("#mNo").onclick=closeModal;const g=$("#mGo");if(g)g.onclick=()=>{closeModal();$(`#prodSeg button[data-f=${isReels(x)?"r":"c"}]`)?.click();};
   const y=$("#mYes");if(y)y.onclick=async()=>{closeModal();await moveKonten(x,$("#eD")?.value||"",$("#eT")?.value||defaultJam());};
 }
