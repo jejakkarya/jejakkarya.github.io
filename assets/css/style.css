@@ -450,3 +450,23 @@ details p { margin: 0 0 18px; color: var(--muted); }
 .plans-note { max-width: 860px; margin: 22px auto 0; text-align: center; color: var(--muted); font-size: 0.95rem; }
 .plans-note a { color: var(--primary); font-weight: 700; }
 @media (max-width: 600px) { .plans-2 { grid-template-columns: 1fr; } .plans-note { text-align: left; } }
+
+/* ---------- Hero: harga singkat dan alat gratis ---------- */
+.hero-price { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 18px 0 0; font-size: 0.95rem; color: var(--muted); }
+.hero-price b { color: var(--ink); font-size: 1.05rem; }
+.hero-price span::before { content: "·"; margin-right: 14px; color: var(--line); font-weight: 700; }
+.hero-price a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.hero-text, .hero-tools { min-width: 0; max-width: 100%; }
+.hero-tools { margin-top: 22px; }
+.hero-tools p { margin: 0 0 8px; font-size: 0.9rem; color: var(--muted); }
+.hero-tools ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+.hero-tools a { display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+.hero-tools a:hover { border-color: var(--primary); color: var(--primary); }
+@media (max-width: 600px) {
+  .hero-price span::before { display: none; }
+  .hero-price span { padding: 2px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 0.85rem; }
+  .hero-price a { width: 100%; }
+  .hero-tools ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * max(16px, 4vw)); padding-inline: max(16px, 4vw); }
+  .hero-tools ul::-webkit-scrollbar { display: none; }
+  .hero-tools a { white-space: nowrap; }
+}
