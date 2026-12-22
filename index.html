@@ -59,6 +59,28 @@
 
   <main>
 
+    <!-- PROMO TAHUN BARU: hero (otomatis hilang setelah 10 Jan 2027) -->
+    <section class="promo-hero" id="promo" data-until="2027-01-10T23:59:59+07:00" aria-labelledby="judul-promo">
+      <div class="wrap promo-hero-inner">
+        <div class="promo-copy">
+          <p class="promo-tag">Promo tahun baru 2027</p>
+          <h2 id="judul-promo">Tahun baru, resolusi baru, <span>kerjaan baru!</span></h2>
+          <p class="promo-lead">Kami buatkan portofolio web <b>gratis</b> untuk <b>3 pekerja kreatif</b> terpilih. Kamu fokus melamar, portofolionya kami yang susun.</p>
+          <div class="promo-actions">
+            <a class="btn btn-mark" href="promo/#daftar">Daftar sekarang</a>
+            <a class="btn btn-ghost" href="promo/">Lihat syaratnya</a>
+          </div>
+          <p class="promo-deadline">Pendaftaran ditutup <b>10 Januari 2027</b><span data-sisa></span></p>
+        </div>
+        <ul class="promo-slots" aria-label="Hadiah promo">
+          <li class="ps ps-light"><span class="ps-n">2 slot</span><b>Paket Template + 1 case study</b><small>Senilai Rp250rb</small></li>
+          <li class="ps ps-dark"><span class="ps-n">1 slot</span><b>Paket Custom</b><small>Senilai Rp450rb</small></li>
+          <li class="ps ps-free" aria-hidden="true">GRATIS</li>
+        </ul>
+      </div>
+    </section>
+    <script>(function(){var b=document.getElementById('promo'),n=Date.now(),u=Date.parse(b.dataset.until);if(n>u){b.hidden=true;return}var d=Math.ceil((u-n)/864e5),s=b.querySelector('[data-sisa]');if(s)s.textContent=d<=1?' · hari terakhir!':' · sisa '+d+' hari'})();</script>
+
     <!-- HERO -->
     <section class="hero wrap">
       <div class="hero-text">
@@ -87,19 +109,6 @@
         <img src="assets/img/contoh-serius-5.jpg" alt="" class="hero-shot hero-shot-0" width="960" height="600"><img src="assets/img/contoh-basic-2.jpg" alt="" class="hero-shot hero-shot-1" width="960" height="600"><img src="assets/img/contoh-serius-1.jpg" alt="" class="hero-shot hero-shot-2" width="960" height="600">
       </div>
     </section>
-
-    <!-- PROMO TAHUN BARU (otomatis hilang setelah 10 Jan 2027) -->
-    <section class="wrap promo-band" data-until="2027-01-10T23:59:59+07:00" aria-labelledby="judul-promo">
-      <div class="promo-inner">
-        <div>
-          <p class="promo-tag">Promo tahun baru</p>
-          <h2 id="judul-promo">Tahun baru, resolusi baru, <span>kerjaan baru!</span></h2>
-          <p>Kami buatkan portofolio web gratis untuk 3 pekerja kreatif terpilih: 2 slot paket Template + 1 case study, dan 1 slot paket Custom. Daftar sampai 10 Januari 2027.</p>
-        </div>
-        <a class="btn btn-mark" href="promo/">Lihat syarat dan daftar</a>
-      </div>
-    </section>
-    <script>(function(){var b=document.currentScript.previousElementSibling;if(Date.now()>Date.parse(b.dataset.until))b.hidden=true})();</script>
 
     <!-- MASALAH -->
     <section class="section wrap problem">

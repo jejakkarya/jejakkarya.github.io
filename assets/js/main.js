@@ -79,6 +79,16 @@
   });
 })();
 
+// Tinggi bar atas yang tampil, supaya nav yang nempel ada di bawahnya
+function jkTopbarHeight() {
+  var h = 0;
+  document.querySelectorAll('.topbar').forEach(function (b) { if (!b.hidden) h += b.offsetHeight; });
+  document.documentElement.style.setProperty('--tb', h + 'px');
+}
+jkTopbarHeight();
+window.addEventListener('resize', jkTopbarHeight);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(jkTopbarHeight);
+
 // Pita info di atas (promo / CV): bisa ditutup, diingat di browser ini
 (function () {
   document.querySelectorAll('.topbar').forEach(function (bar) {
@@ -87,6 +97,7 @@
     close.addEventListener('click', function () {
       bar.hidden = true;
       try { localStorage.setItem(bar.dataset.key || 'jk-topbar', 'tutup'); } catch (e) {}
+      jkTopbarHeight();
     });
   });
 })();

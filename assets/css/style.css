@@ -472,21 +472,48 @@ details p { margin: 0 0 18px; color: var(--muted); }
 }
 
 /* ---------- Promo tahun baru 2027 ---------- */
+/* Bar atas ikut nempel saat scroll, nav di bawahnya */
+.topbar { position: sticky; top: 0; z-index: 11; }
+.nav { top: var(--tb, 0px); }
 .topbar-promo { background: var(--primary); }
-.promo-band { margin-top: 8px; }
-.promo-band[hidden] { display: none; }
-.promo-inner {
-  position: relative; overflow: hidden;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px;
-  padding: clamp(22px, 3.4vw, 36px); border-radius: var(--radius);
-  background: var(--primary); color: #fff;
-}
-.promo-inner::after { content: ""; position: absolute; right: -60px; top: -70px; width: 220px; height: 220px; border-radius: 50%; border: 28px solid rgba(255, 207, 74, 0.22); pointer-events: none; }
-.promo-inner > * { position: relative; z-index: 1; }
-.promo-inner > div { flex: 1 1 460px; }
-.promo-tag { display: inline-block; margin: 0; padding: 3px 12px; border-radius: 999px; background: var(--mark); color: var(--ink); font-size: 0.8rem; font-weight: 800; }
-.promo-inner h2 { margin: 10px 0 0; font-size: clamp(1.6rem, 3.4vw, 2.4rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
-.promo-inner h2 span { color: var(--mark); }
-.promo-inner p:not(.promo-tag) { margin: 10px 0 0; max-width: 62ch; color: rgba(255, 255, 255, 0.88); }
 .btn-mark { background: var(--mark); color: var(--ink); }
 .btn-mark:hover { background: #fff; color: var(--ink); }
+.btn-ghost { border: 2px solid rgba(255, 255, 255, 0.6); color: #fff; background: transparent; }
+.btn-ghost:hover { background: #fff; color: var(--primary); border-color: #fff; }
+
+.promo-hero { position: relative; overflow: hidden; background: var(--primary); color: #fff; }
+.promo-hero[hidden] { display: none; }
+.promo-hero::before { content: ""; position: absolute; left: -120px; bottom: -160px; width: 360px; height: 360px; border-radius: 50%; border: 44px solid rgba(255, 207, 74, 0.16); pointer-events: none; }
+.promo-hero-inner { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; padding-block: clamp(44px, 7vw, 96px); }
+.promo-tag { display: inline-block; margin: 0; padding: 4px 12px; border-radius: 999px; background: var(--mark); color: var(--ink); font-size: 0.85rem; font-weight: 800; }
+.promo-copy h2 { margin: 16px 0 0; font-size: clamp(2.5rem, 6vw, 4.6rem); font-weight: 900; line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+.promo-copy h2 span { color: var(--mark); }
+.promo-lead { margin: 18px 0 0; max-width: 46ch; font-size: clamp(1.05rem, 1.7vw, 1.2rem); color: rgba(255, 255, 255, 0.88); }
+.promo-lead b { color: #fff; }
+.promo-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.promo-deadline { margin: 16px 0 0; font-size: 0.95rem; color: rgba(255, 255, 255, 0.82); }
+.promo-deadline b, .promo-deadline span { color: #fff; font-weight: 700; }
+
+.promo-slots { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.ps { display: grid; gap: 4px; padding: 22px 24px; border-radius: var(--radius); box-shadow: 0 26px 50px -30px rgba(0, 0, 0, 0.6); }
+.ps b { font-family: "Gabarito", sans-serif; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.15; }
+.ps small { font-size: 0.92rem; opacity: 0.75; }
+.ps-n { justify-self: start; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; }
+.ps-light { background: #fff; color: var(--ink); transform: rotate(-2deg); }
+.ps-light .ps-n { background: var(--primary-soft); color: var(--primary); }
+.ps-dark { background: linear-gradient(160deg, #141826 0%, #232843 100%); color: #fff; margin-left: 10%; transform: rotate(1.5deg); }
+.ps-dark .ps-n { background: var(--mark); color: var(--ink); }
+.ps-free { position: absolute; right: -6px; top: -22px; padding: 10px 16px; border-radius: 12px; background: var(--mark); color: var(--ink); font: 900 1.3rem/1 "Gabarito", sans-serif; letter-spacing: 0.04em; transform: rotate(8deg); box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.6); }
+
+@media (max-width: 820px) {
+  .promo-hero-inner { grid-template-columns: 1fr; gap: 36px; }
+  .promo-slots { max-width: 460px; }
+}
+@media (max-width: 600px) {
+  .promo-hero-inner { padding-block: 32px 40px; }
+  .promo-actions .btn { flex: 1 1 auto; }
+  .ps { padding: 16px 18px; }
+  .ps-dark { margin-left: 6%; }
+  .ps-free { font-size: 1.05rem; right: 0; }
+}
+html { scroll-padding-top: calc(var(--tb, 0px) + 84px); }
