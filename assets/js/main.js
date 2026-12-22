@@ -89,17 +89,30 @@ jkTopbarHeight();
 window.addEventListener('resize', jkTopbarHeight);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(jkTopbarHeight);
 
-// Pita info di atas (promo / CV): bisa ditutup, diingat di browser ini
+// Bar atas: pesan bergantian tiap 5 detik, berhenti saat disentuh/diarahkan kursor, bisa ditutup
 (function () {
-  document.querySelectorAll('.topbar').forEach(function (bar) {
-    var close = bar.querySelector('.topbar-close');
-    if (!close) return;
-    close.addEventListener('click', function () {
-      bar.hidden = true;
-      try { localStorage.setItem(bar.dataset.key || 'jk-topbar', 'tutup'); } catch (e) {}
-      jkTopbarHeight();
-    });
+  var bar = document.getElementById('topbar');
+  if (!bar) return;
+  var close = bar.querySelector('.topbar-close');
+  if (close) close.addEventListener('click', function () {
+    bar.hidden = true;
+    try { localStorage.setItem(bar.dataset.key || 'jk-topbar', 'tutup'); } catch (e) {}
+    jkTopbarHeight();
   });
+  var items = Array.prototype.slice.call(bar.querySelectorAll('.topbar-link'));
+  if (items.length < 2 || bar.hidden) return;
+  var i = 0, paused = false;
+  function show(n) {
+    items[i].hidden = true; items[i].classList.remove('tb-in');
+    i = (n + items.length) % items.length;
+    items[i].hidden = false; items[i].classList.add('tb-in');
+    bar.dataset.theme = items[i].dataset.theme || '';
+  }
+  bar.addEventListener('mouseenter', function () { paused = true; });
+  bar.addEventListener('mouseleave', function () { paused = false; });
+  bar.addEventListener('focusin', function () { paused = true; });
+  bar.addEventListener('focusout', function () { paused = false; });
+  setInterval(function () { if (!paused && !document.hidden) show(i + 1); }, 5000);
 })();
 
 // Kartu paket: "Lihat detail" membuka daftar lengkap di tempat

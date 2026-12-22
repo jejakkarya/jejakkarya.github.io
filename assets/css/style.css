@@ -475,7 +475,13 @@ details p { margin: 0 0 18px; color: var(--muted); }
 /* Bar atas ikut nempel saat scroll, nav di bawahnya */
 .topbar { position: sticky; top: 0; z-index: 11; }
 .nav { top: var(--tb, 0px); }
-.topbar-promo { background: var(--primary); }
+.topbar { transition: background-color 0.4s ease; }
+.topbar[data-theme="promo"] { background: var(--primary); }
+.topbar-link[hidden] { display: none; }
+.topbar-link.tb-in { animation: tbIn 0.45s ease both; }
+@keyframes tbIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .topbar-link.tb-in { animation: none; } .topbar { transition: none; } }
+@media (min-width: 601px) { .topbar-link { flex-wrap: nowrap; white-space: nowrap; } }
 .btn-mark { background: var(--mark); color: var(--ink); }
 .btn-mark:hover { background: #fff; color: var(--ink); }
 .btn-ghost { border: 2px solid rgba(255, 255, 255, 0.6); color: #fff; background: transparent; }

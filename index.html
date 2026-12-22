@@ -13,29 +13,38 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..900&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=202612221948">
+  <link rel="stylesheet" href="assets/css/style.css?v=202612221955">
 </head>
 <body>
 
   <a class="skip" href="#template">Langsung ke template</a>
 
-  <div class="topbar topbar-promo" id="topbar" data-key="jk-topbar-promo27" data-until="2027-01-10T23:59:59+07:00">
-    <a class="topbar-link" href="promo/">
+  <!-- Bar atas: isi bergantian. Tambah/ubah pesan cukup dengan menambah <a class="topbar-link">.
+       data-until = pesan otomatis hilang setelah tanggal itu. data-theme="promo" = latar biru. -->
+  <div class="topbar" id="topbar" data-key="jk-topbar-v2" aria-label="Info">
+    <a class="topbar-link" href="promo/" data-theme="promo" data-until="2027-01-10T23:59:59+07:00">
       <span class="topbar-tag">Promo</span>
       <span class="topbar-long">Tahun baru, kerjaan baru: 3 portofolio web gratis, daftar sampai 10 Januari</span><span class="topbar-short">3 portofolio web gratis</span>
       <span class="topbar-cta"><span class="topbar-long">Daftar sekarang</span><span class="topbar-short">Daftar</span></span>
     </a>
-    <button class="topbar-close" type="button" aria-label="Tutup info promo">×</button>
-  </div>
-  <div class="topbar" id="topbar-cv" data-key="jk-topbar" data-from="2027-01-11T00:00:00+07:00" hidden>
     <a class="topbar-link" href="cv/">
       <span class="topbar-tag">Gratis</span>
       <span class="topbar-long">Buat CV ATS yang mudah dibaca HRD dalam 10 menit</span><span class="topbar-short">Buat CV ATS dalam 10 menit</span>
       <span class="topbar-cta"><span class="topbar-long">Coba sekarang</span><span class="topbar-short">Coba</span></span>
     </a>
-    <button class="topbar-close" type="button" aria-label="Tutup info CV gratis">×</button>
+    <a class="topbar-link" href="cek-portofolio/">
+      <span class="topbar-tag">Gratis</span>
+      <span class="topbar-long">Seberapa siap portofoliomu dilirik HRD? Cek lewat kuis 2 menit</span><span class="topbar-short">Cek kesiapan portofolio</span>
+      <span class="topbar-cta"><span class="topbar-long">Cek sekarang</span><span class="topbar-short">Cek</span></span>
+    </a>
+    <a class="topbar-link" href="cek-lowongan/">
+      <span class="topbar-tag">Gratis</span>
+      <span class="topbar-long">Cocok gak CV kamu sama lowongan incaran? Cek kata kunci yang kurang</span><span class="topbar-short">Cek CV vs lowongan</span>
+      <span class="topbar-cta"><span class="topbar-long">Cek sekarang</span><span class="topbar-short">Cek</span></span>
+    </a>
+    <button class="topbar-close" type="button" aria-label="Tutup bar info">×</button>
   </div>
-  <script>(function(){var n=Date.now();document.querySelectorAll('.topbar').forEach(function(b){var u=b.dataset.until,f=b.dataset.from,off=false;try{off=localStorage.getItem(b.dataset.key)==='tutup'}catch(e){}b.hidden=off||(u&&n>Date.parse(u))||(f&&n<Date.parse(f))})})();</script>
+  <script>(function(){var b=document.getElementById('topbar'),n=Date.now(),off=false;try{off=localStorage.getItem(b.dataset.key)==='tutup'}catch(e){}if(off){b.hidden=true;return}var l=[].slice.call(b.querySelectorAll('.topbar-link')).filter(function(a){var u=a.dataset.until;if(u&&n>Date.parse(u)){a.remove();return false}return true});l.forEach(function(a,i){a.hidden=i>0});if(l[0])b.dataset.theme=l[0].dataset.theme||''})();</script>
 
   <header class="nav">
     <div class="wrap nav-inner">
@@ -724,7 +733,7 @@
     <p><a href="#alat">Alat gratis</a> · <a href="https://www.instagram.com/jejakkarya.kreatif/" target="_blank" rel="noopener">Instagram @jejakkarya.kreatif</a> · <a href="https://wa.me/6285156342553?text=Halo%20Jejak%20Karya%2C%20saya%20mau%20konsultasi%20bikin%20portofolio." target="_blank" rel="noopener">WhatsApp 0851-5634-2553</a></p>
   </footer>
 
-  <script src="assets/js/main.js?v=202612221948"></script>
+  <script src="assets/js/main.js?v=202612221955"></script>
   <!-- Statistik pengunjung (GoatCounter, tanpa cookie) -->
   <script data-goatcounter="https://jejakkarya.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'klik-whatsapp'+location.pathname,title:'Klik WhatsApp',event:true});});</script>
