@@ -79,14 +79,15 @@
   });
 })();
 
-// Pita info CV ATS gratis: bisa ditutup, diingat di browser ini
+// Pita info di atas (promo / CV): bisa ditutup, diingat di browser ini
 (function () {
-  var bar = document.getElementById('topbar');
-  var close = bar && bar.querySelector('.topbar-close');
-  if (!close) return;
-  close.addEventListener('click', function () {
-    bar.hidden = true;
-    try { localStorage.setItem('jk-topbar', 'tutup'); } catch (e) {}
+  document.querySelectorAll('.topbar').forEach(function (bar) {
+    var close = bar.querySelector('.topbar-close');
+    if (!close) return;
+    close.addEventListener('click', function () {
+      bar.hidden = true;
+      try { localStorage.setItem(bar.dataset.key || 'jk-topbar', 'tutup'); } catch (e) {}
+    });
   });
 })();
 

@@ -19,7 +19,15 @@
 
   <a class="skip" href="#template">Langsung ke template</a>
 
-  <div class="topbar" id="topbar">
+  <div class="topbar topbar-promo" id="topbar" data-key="jk-topbar-promo27" data-until="2027-01-10T23:59:59+07:00">
+    <a class="topbar-link" href="promo/">
+      <span class="topbar-tag">Promo</span>
+      <span class="topbar-long">Tahun baru, kerjaan baru: 3 portofolio web gratis, daftar sampai 10 Januari</span><span class="topbar-short">3 portofolio web gratis</span>
+      <span class="topbar-cta"><span class="topbar-long">Daftar sekarang</span><span class="topbar-short">Daftar</span></span>
+    </a>
+    <button class="topbar-close" type="button" aria-label="Tutup info promo">×</button>
+  </div>
+  <div class="topbar" id="topbar-cv" data-key="jk-topbar" data-from="2027-01-11T00:00:00+07:00" hidden>
     <a class="topbar-link" href="cv/">
       <span class="topbar-tag">Gratis</span>
       <span class="topbar-long">Buat CV ATS yang mudah dibaca HRD dalam 10 menit</span><span class="topbar-short">Buat CV ATS dalam 10 menit</span>
@@ -27,7 +35,7 @@
     </a>
     <button class="topbar-close" type="button" aria-label="Tutup info CV gratis">×</button>
   </div>
-  <script>try{if(localStorage.getItem('jk-topbar')==='tutup')document.getElementById('topbar').hidden=true}catch(e){}</script>
+  <script>(function(){var n=Date.now();document.querySelectorAll('.topbar').forEach(function(b){var u=b.dataset.until,f=b.dataset.from,off=false;try{off=localStorage.getItem(b.dataset.key)==='tutup'}catch(e){}b.hidden=off||(u&&n>Date.parse(u))||(f&&n<Date.parse(f))})})();</script>
 
   <header class="nav">
     <div class="wrap nav-inner">
@@ -79,6 +87,19 @@
         <img src="assets/img/contoh-serius-5.jpg" alt="" class="hero-shot hero-shot-0" width="960" height="600"><img src="assets/img/contoh-basic-2.jpg" alt="" class="hero-shot hero-shot-1" width="960" height="600"><img src="assets/img/contoh-serius-1.jpg" alt="" class="hero-shot hero-shot-2" width="960" height="600">
       </div>
     </section>
+
+    <!-- PROMO TAHUN BARU (otomatis hilang setelah 10 Jan 2027) -->
+    <section class="wrap promo-band" data-until="2027-01-10T23:59:59+07:00" aria-labelledby="judul-promo">
+      <div class="promo-inner">
+        <div>
+          <p class="promo-tag">Promo tahun baru</p>
+          <h2 id="judul-promo">Tahun baru, resolusi baru, <span>kerjaan baru!</span></h2>
+          <p>Kami buatkan portofolio web gratis untuk 3 pekerja kreatif terpilih: 2 slot paket Template + 1 case study, dan 1 slot paket Custom. Daftar sampai 10 Januari 2027.</p>
+        </div>
+        <a class="btn btn-mark" href="promo/">Lihat syarat dan daftar</a>
+      </div>
+    </section>
+    <script>(function(){var b=document.currentScript.previousElementSibling;if(Date.now()>Date.parse(b.dataset.until))b.hidden=true})();</script>
 
     <!-- MASALAH -->
     <section class="section wrap problem">
