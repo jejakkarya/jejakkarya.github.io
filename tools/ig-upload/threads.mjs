@@ -70,9 +70,17 @@ async function publish(text, replyTo) {
   if (replyTo) params.reply_to_id = replyTo;
   const c = await th("POST", "/me/threads", params);
   await waitReady(c.id);
-  const p = await th("POST", "/me/threads_publish", { creation_id: c.id });
-  return p.id;
+  // Threads kadang bales "requested resource does not exist" padahal container-nya cuma belum siap.
+  // Coba publish ulang pakai container yang sama sebelum nyerah.
+  let err;
+  for (const jeda of [0, 5000, 15000, 30000]) {
+    if (jeda) { log(`Publish gagal (${err.message}), coba lagi ${jeda / 1000} detik lagi…`); await sleep(jeda); }
+    try { const p = await th("POST", "/me/threads_publish", { creation_id: c.id }); return p.id; } catch (e) { err = e; }
+  }
+  throw err;
 }
+// Kolom N buat utas yang tayang sebagian: "lanjut|<id post terakhir>|<jumlah tayang>|<id post pertama>"
+const parseLanjut = s => { const m = String(s || "").split("|"); return m[0] === "lanjut" ? { prev: m[1] || "", done: +m[2] || 0, first: m[3] || "", coba: +m[4] || 0 } : null; };
 
 async function main() {
   if (!KONTROL_KEY) throw new Error("Secret KONTROL_KEY belum diisi di repo.");
@@ -95,10 +103,11 @@ async function main() {
   if (THREADS_ID) {
     row = rows.find(x => x.v[T.id] === THREADS_ID);
     if (!row) throw new Error(`ID ${THREADS_ID} nggak ada di tab Threads.`);
-    if (row.v[T.st] !== "Approve") { log(`${THREADS_ID} statusnya "${row.v[T.st]}", bukan Approve. Dilewati.`); return; }
+    if (!["Approve", "Sebagian"].includes(row.v[T.st])) { log(`${THREADS_ID} statusnya "${row.v[T.st]}", bukan Approve. Dilewati.`); return; }
     log(`Diminta langsung: ${THREADS_ID}`);
   } else {
-    const due = rows
+    const lanjut = rows.find(x => x.v[T.st] === "Sebagian");
+    const due = lanjut ? [{ ...lanjut, at: "lanjutan" }] : rows
       .filter(x => x.v[T.st] === "Approve" && cleanDate(x.v[T.tgl]))
       .map(x => ({ ...x, at: `${cleanDate(x.v[T.tgl])} ${cleanTime(x.v[T.jam]) || DEFAULT_JAM}` }))
       .filter(x => x.at <= now)
@@ -121,9 +130,19 @@ async function main() {
 
   if (DRY) { posts.forEach((p, i) => log(`--- post ${i + 1} ---\n${p}`)); log("DRY RUN: nggak diposting."); return; }
 
+  const recent = (await th("GET", "/me/threads", { fields: "id,text,permalink", limit: "50" })).data || [];
+  let firstId = null, prev = null, done = 0, coba = 0;
+  if (row.v[T.st] === "Sebagian") {
+    // Lanjutin utas yang kepotong dari post berikutnya, nyambung ke post terakhir yang udah tayang.
+    const L = parseLanjut(row.v[13]) || { prev: "", done: 1, first: "", coba: 0 };
+    coba = L.coba;
+    firstId = L.first || (recent.find(m => norm(m.text) === norm(posts[0])) || {}).id || null;
+    done = L.done || 1; prev = L.prev || (done === 1 ? firstId : null);
+    if (!firstId || !prev) { await logRow(id, judul, "Gagal", "Utas sebagian: post terakhir yang tayang nggak ketemu, lanjutin manual."); throw new Error(`${id}: nggak bisa nemu post terakhir buat dilanjutin.`); }
+    log(`Lanjutin utas ${id} dari post ${done + 1}/${posts.length}`);
+  }
   // Cegah dobel: kalau post pertama udah ada di akun, anggap udah tayang.
-  const recent = (await th("GET", "/me/threads", { fields: "id,text,permalink", limit: "25" })).data || [];
-  const dup = recent.find(m => norm(m.text) === norm(posts[0]));
+  const dup = !firstId && recent.find(m => norm(m.text) === norm(posts[0]));
   if (dup) {
     log(`Post pertama udah ada di akun (${dup.permalink}). Nggak diposting ulang.`);
     await setRow(row.r, "J", "J", ["Tayang"]);
@@ -132,9 +151,8 @@ async function main() {
     return;
   }
 
-  let firstId = null, prev = null, done = 0;
   try {
-    for (const p of posts) {
+    for (const p of posts.slice(done)) {
       prev = await publish(p, prev);
       if (!firstId) firstId = prev;
       done++;
@@ -143,11 +161,13 @@ async function main() {
     }
   } catch (e) {
     if (!firstId) { await logRow(id, judul, "Gagal", e.message); throw e; }
-    // Sebagian udah tayang: tandai Tayang biar nggak dobel, catat yang gagal.
+    // Sebagian udah tayang: simpan posisi biar run berikutnya ngelanjutin sisanya (bukan posting ulang dari awal).
     const link = (await th("GET", `/${firstId}`, { fields: "permalink" }).catch(() => ({}))).permalink || "";
-    await setRow(row.r, "J", "J", ["Tayang"]);
-    await setRow(row.r, "L", "N", [link, "'" + wib(), ""]);
-    await logRow(id, judul, "Sebagian", `${done}/${posts.length} post tayang, sisanya gagal: ${e.message}. ${link}`);
+    coba++;
+    const nyerah = coba >= 3; // 3x gagal lanjutin: berhenti, biar utas lain nggak ketahan
+    await setRow(row.r, "J", "J", [nyerah ? "Perlu dicek" : "Sebagian"]);
+    await setRow(row.r, "L", "N", [link, "'" + wib(), `lanjut|${prev}|${done}|${firstId}|${coba}`]);
+    await logRow(id, judul, "Sebagian", `${done}/${posts.length} post tayang, ${nyerah ? "udah 3x gagal dilanjutin, cek manual" : "sisanya dicoba lagi otomatis"}: ${e.message}. ${link}`);
     throw new Error(`${id}: cuma ${done}/${posts.length} post yang tayang — ${e.message}`);
   }
 
