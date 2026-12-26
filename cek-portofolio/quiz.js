@@ -168,7 +168,7 @@
     $('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('share').addEventListener('click', function () {
-    var t = 'Skor kesiapan portofolio saya: ' + window.__score + '/100 (' + $('level').textContent + '). Cek punyamu di jejakkarya.github.io/cek-portofolio/';
+    var t = 'Skor kesiapan portofolio saya: ' + window.__score + '/100 (' + $('level').textContent + '). Cek punyamu di jejakkarya.com/cek-portofolio/';
     var toast = function (m) { $('toast').textContent = m; setTimeout(function () { $('toast').textContent = ''; }, 2500); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { toast('Hasil tersalin, siap dibagikan.'); }, function () { toast('Tidak bisa menyalin otomatis.'); });
     else toast('Tidak bisa menyalin otomatis.');

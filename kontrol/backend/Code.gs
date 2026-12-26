@@ -2,7 +2,7 @@
  * Backend Kontrol Agent Jejak Karya — project Apps Script "jejak karya dashboard".
  *
  * Backend ini sengaja dibuat umum: semua logika tampilan ada di halaman
- * jejakkarya.github.io/kontrol/, jadi fitur baru cukup diubah di halaman itu.
+ * jejakkarya.com/kontrol/, jadi fitur baru cukup diubah di halaman itu.
  * File ini idealnya tidak perlu diubah lagi.
  *
  * Bisa: baca/tulis/tambah baris di tab mana pun pada spreadsheet SHEET_ID,

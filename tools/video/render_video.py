@@ -29,7 +29,7 @@ ADEGAN
   "visual": {VISUAL},               # isi utama adegan (wajib)
   "label": "warna balik ke versi 1",   # opsional: label kuning penunjuk di bawah visual (maks ±6 kata)
   "catatan": "Bukan lo yang kurang sabar.\n**Kesepakatannya yang kosong.**",  # opsional: teks kecil di bawah (**tebal**)
-  "cta": {"judul": "Simpan buat proyek berikutnya", "sub": "jejakkarya.github.io"}   # opsional: kartu ajakan (biasanya adegan terakhir)
+  "cta": {"judul": "Simpan buat proyek berikutnya", "sub": "jejakkarya.com"}   # opsional: kartu ajakan (biasanya adegan terakhir)
 }
 
 VISUAL (pilih satu "tipe")
