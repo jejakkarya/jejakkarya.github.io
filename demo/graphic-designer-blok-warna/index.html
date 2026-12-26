@@ -1,185 +1,131 @@
 <!DOCTYPE html>
-
 <!--
   © 2026 Jejak Karya (jejakkarya.com). Hak cipta dilindungi.
   Template demo ini tidak boleh disalin, dijual ulang, atau dipakai tanpa izin tertulis.
 -->
-<!--
-  TEMPLATE PORTOFOLIO – PAKET BASIC – DESAIN 2
-  Mode tampilan: ganti data-theme di bawah menjadi "terang" atau "gelap".
-  Paket Basic: maks. 8 karya, tanpa case study.
--->
 <html data-theme="terang" lang="id">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Nadia Rahmawati · Graphic Designer</title>
-<meta content="Portofolio Nadia Rahmawati, graphic designer untuk identitas visual, poster, dan kemasan." name="description"/>
-<meta content="Nadia Rahmawati · Graphic Designer" property="og:title"/>
-<meta content="Portofolio Nadia Rahmawati, graphic designer untuk identitas visual, poster, dan kemasan." property="og:description"/>
-<meta content="assets/img/w1.jpg" property="og:image"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap" rel="stylesheet"/>
-<link href="assets/css/style.css" rel="stylesheet"/>
-<style>
-    .jk-cut { position: relative; z-index: 5; margin-top: -190px; padding: 0 max(16px, 4vw) 72px; }
-    .jk-cut::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bg); }
-    .jk-cut::before {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 300px;
-      background: linear-gradient(to bottom, transparent, var(--bg) 70%);
-      pointer-events: none;
-    }
-    .jk-cut-serius { margin-top: 48px; }
-    .jk-cut-serius::before { height: 90px; }
-    .jk-cut-serius .jk-cut-card { margin-top: 24px; }
-    .jk-cut-card {
-      position: relative; margin-top: 60px; max-width: 640px; margin: 0 auto; padding: 32px 28px; text-align: center;
-      border-radius: 20px; background: var(--surface); color: var(--ink);
-      border: 1px solid var(--line); box-shadow: 0 24px 60px -32px rgba(0, 0, 0, 0.45);
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-    .jk-cut-card h2 { margin: 0; font: 800 clamp(1.5rem, 4vw, 2rem)/1.15 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: -0.02em; text-transform: none; }
-    .jk-cut-card p { margin: 12px auto 0; max-width: 46ch; color: var(--muted); font-size: 1rem; line-height: 1.55; }
-    .jk-cut-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
-    .jk-cut-actions a {
-      display: inline-block; padding: 12px 22px; border-radius: 999px; text-decoration: none;
-      font: 700 0.95rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-    .jk-cut-wa { background: #2846d8; color: #fff; }
-    .jk-cut-wa:hover { background: #141826; }
-    .jk-cut-back { border: 1.5px solid var(--line); color: var(--ink); }
-    .jk-cut-back:hover { border-color: var(--ink); }
-    .jk-cut-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
-    .jk-cut-list li { padding: 4px 11px; border-radius: 999px; border: 1px dashed var(--line); color: var(--muted); font-size: 0.82rem; }
-  </style></head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raka Pratama · Graphic Designer</title>
+<meta name="description" content="Contoh portofolio graphic designer dengan template Blok Warna dari Jejak Karya.">
+<meta property="og:title" content="Raka Pratama · Graphic Designer">
+<meta property="og:description" content="Contoh portofolio graphic designer dengan template Blok Warna dari Jejak Karya.">
+<meta property="og:image" content="https://jejakkarya.com/assets/img/role/graphic-designer-blok-warna.jpg">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/hidup.css">
+</head>
 <body>
 <a class="skip" href="#karya">Langsung ke karya</a>
-<!-- ===================== HERO (blok warna) ===================== -->
+<p class="strip"><b>Contoh template Blok Warna oleh Jejak Karya.</b> Raka adalah profil contoh. Karya desain: tim kreatif Shoe Police, ditampilkan dengan izin. Foto milik pemilik aslinya.</p>
+
 <div class="block">
 <header class="bar wrap">
-<a class="bar-name" href="#">Nadia Rahmawati</a>
-<nav aria-label="Navigasi utama">
-<a href="#karya">Karya</a>
-<a href="#cuplikan">Tentang</a>
-<a href="#cuplikan">Kontak</a>
-</nav>
+<a class="bar-name" href="#atas">Raka Pratama</a>
+<nav aria-label="Navigasi utama"><a href="#karya">Karya</a><a href="#bedah">Bedah desain</a><a href="#cuplikan">Kontak</a></nav>
 </header>
-<section class="hero wrap">
-<h1 class="condensed enter" style="--d:0s">Nadia Rahmawati</h1>
-<p class="hero-role enter" style="--d:0.15s">Graphic Designer</p>
-<div class="hero-body enter" style="--d:0.3s">
-<p class="statement">Graphic designer yang bikin brand kecil kelihatan serius. Tiga tahun merancang identitas visual, poster, dan kemasan untuk UMKM di Bandung.</p>
+<section class="hero wrap" id="atas">
+<div class="hero-top">
+<div>
+<h1 class="condensed enter">Raka Pratama</h1>
+<p class="hero-role enter" style="--d:.12s">Graphic Designer</p>
+</div>
+<div class="deck-wrap enter" style="--d:.25s">
+<button class="deck" type="button" aria-label="Tampilkan karya berikutnya">
+<img src="assets/img/thumb-ortuseight-hyperblast-3-0.jpg" width="1280" height="720" alt="Thumbnail Ortuseight Hyperblast 3.0">
+<img src="assets/img/thumb-ortuseight-versus.jpg" width="1280" height="720" alt="Thumbnail Hyperblast 2.0 lawan 3.0">
+<img data-k="tegak" src="assets/img/rilisan-timberland-supreme.jpg" width="1080" height="1440" alt="Konten rilisan Timberland x Supreme">
+<img src="assets/img/thumb-ortuseight-hyperblast-2-0.jpg" width="1280" height="720" alt="Thumbnail Ortuseight Hyperblast 2.0">
+<img data-k="tegak" src="assets/img/rilisan-adidas-adios-pro-5.jpg" width="1080" height="1440" alt="Konten rilisan Adidas Adizero Adios Pro 5">
+</button>
+<div class="deck-ctl"><span>Ketuk atau geser kartunya</span><button class="deck-pause" type="button" aria-pressed="false">Jeda</button></div>
+</div>
+</div>
+<div class="hero-body enter" style="--d:.38s">
+<p class="statement">Desainer yang bikin orang berhenti scroll. Fokus di thumbnail, konten media sosial, dan visual campaign produk.</p>
 <div class="hero-side">
-<p class="status"><span aria-hidden="true" class="dot"></span>Terbuka untuk posisi Graphic Designer di agency atau brand lokal, Bandung atau remote</p>
-<div class="actions">
-<a class="btn btn-primary" href="#karya">Lihat karya</a>
-<a class="btn" href="#cuplikan">Hubungi saya</a>
-</div>
+<p class="status"><span class="dot" aria-hidden="true"></span>Terbuka untuk posisi Graphic Designer di agency atau brand lokal</p>
+<div class="actions"><a class="btn btn-primary" href="#karya">Lihat karya</a><a class="btn" href="#cuplikan">Hubungi saya</a></div>
 </div>
 </div>
 </section>
 </div>
+
 <main>
-<!-- ===================== KARYA =====================
-      Karya PERTAMA otomatis tampil besar sebagai sorotan. Taruh karya terbaik paling atas. -->
-<section aria-labelledby="judul-karya" class="karya wrap" id="karya">
+<section class="karya wrap" id="karya" aria-labelledby="judul-karya">
 <div class="section-head">
-<h2 class="condensed" id="judul-karya">Karya pilihan</h2>
-<div aria-label="Filter karya" class="filters" role="group">
-<button aria-pressed="true" class="chip" data-filter="semua">Semua</button>
-<button aria-pressed="false" class="chip" data-filter="branding">Branding</button>
-<button aria-pressed="false" class="chip" data-filter="poster">Poster</button>
-<button aria-pressed="false" class="chip" data-filter="sosmed">Media sosial</button>
+<h2 class="condensed" id="judul-karya">Tiga thumbnail, satu cerita</h2>
+<p class="lead">Seri YouTube untuk campaign Ortuseight Hyperblast: mulai dari keluhan, pembuktian, sampai keputusan.</p>
 </div>
-</div>
-<!-- Tiap karya = satu <article class="work">. Paket Basic: maks. 8 karya.
-           data-kategori harus sama dengan salah satu tombol filter.
-           data-tipe: "video" | "gambar" | "tulisan". Kelas "vertikal" untuk karya tegak. -->
 <div class="works">
-<article class="work" data-kategori="branding" data-src="assets/img/w1.jpg" data-tipe="gambar">
-<button aria-label="Lihat gambar: Identitas visual kedai teh Seduh" class="work-open">
-<img alt="Identitas visual kedai teh Seduh" loading="lazy" src="assets/img/w1.jpg"/>
-</button>
-<div class="work-cap">
-<h3>Identitas visual kedai teh Seduh</h3>
-<span class="tag">Branding</span>
-<p>Logo, palet warna, dan kemasan cup. Dipakai di 3 cabang.</p>
-</div>
-</article>
-<article class="work vertikal" data-kategori="poster" data-src="assets/img/w2.jpg" data-tipe="gambar">
-<button aria-label="Lihat gambar: Poster festival musik kampus" class="work-open">
-<img alt="Poster festival musik kampus" loading="lazy" src="assets/img/w2.jpg"/>
-</button>
-<div class="work-cap">
-<h3>Poster festival musik kampus</h3>
-<span class="tag">Poster</span>
-<p>Seri 4 poster dan 12 turunan media sosial. 2.300 tiket terjual.</p>
-</div>
-</article>
-<article class="work" data-kategori="branding" data-src="assets/img/w3.jpg" data-tipe="gambar">
-<button aria-label="Lihat gambar: Kemasan sambal rumahan" class="work-open">
-<img alt="Kemasan sambal rumahan" loading="lazy" src="assets/img/w3.jpg"/>
-</button>
-<div class="work-cap">
-<h3>Kemasan sambal rumahan</h3>
-<span class="tag">Branding</span>
-<p>Label 3 varian untuk masuk ke rak minimarket lokal.</p>
-</div>
-</article>
-<article class="work" data-kategori="sosmed" data-src="assets/img/w4.jpg" data-tipe="gambar">
-<button aria-label="Lihat gambar: Feed Instagram toko buku" class="work-open">
-<img alt="Feed Instagram toko buku" loading="lazy" src="assets/img/w4.jpg"/>
-</button>
-<div class="work-cap">
-<h3>Feed Instagram toko buku</h3>
-<span class="tag">Media sosial</span>
-<p>Template 9 konten yang bisa dipakai ulang tim toko.</p>
-</div>
-</article>
+<article class="work"><button class="work-open" type="button" aria-label="Perbesar: Bedah Hyperblast 3.0"><img src="assets/img/thumb-ortuseight-hyperblast-3-0.jpg" width="1280" height="720" alt="Dua sepatu Hyperblast 3.0 di jalan, dengan panel foto proses pembedahan"></button>
+<div class="work-cap"><h3>Bedah Hyperblast 3.0</h3><span class="tag">Pembuktian</span><p>Sepatu baru tampil utuh dan besar. Dua panel di kiri memperlihatkan sepatunya dipotong, supaya penonton tahu ini bukan iklan.</p></div></article>
+<article class="work"><button class="work-open" type="button" aria-label="Perbesar: Bedah Hyperblast 2.0"><img src="assets/img/thumb-ortuseight-hyperblast-2-0.jpg" width="1280" height="720" alt="Sepatu Hyperblast 2.0 di lintasan lari, dengan panel foto pemakaian 1300 km"></button>
+<div class="work-cap"><h3>Bedah Hyperblast 2.0</h3><span class="tag">Keluhan</span><p>Angka 1300 km langsung menjawab pertanyaan pertama penonton: sepatunya sudah dipakai sejauh apa?</p></div></article>
+<article class="work"><button class="work-open" type="button" aria-label="Perbesar: Versus 2.0 dan 3.0"><img src="assets/img/thumb-ortuseight-versus.jpg" width="1280" height="720" alt="Ilustrasi gaya komik, Hyperblast 2.0 berhadapan dengan 3.0"></button>
+<div class="work-cap"><h3>Versus 2.0 dan 3.0</h3><span class="tag">Keputusan</span><p>Gaya komik dengan hijau lawan biru. Dua sepatu yang mirip jadi gampang dibedakan sekali lihat.</p></div></article>
 </div>
 </section>
-<!-- ===================== TENTANG ===================== -->
-<section aria-labelledby="jk-cut-title" class="jk-cut" id="cuplikan">
-<div class="jk-cut-card">
-<h2 id="jk-cut-title">Ini baru cuplikan template Blok Warna.</h2>
-<p>Sisa halaman sengaja kami sembunyikan. Mau lihat versi lengkapnya? Chat kami, demo penuh kami kirim lewat WhatsApp.</p>
-<ul aria-label="Bagian yang disembunyikan" class="jk-cut-list"><li>2 karya lainnya</li><li>bagian tentang</li><li>kontak</li></ul>
-<div class="jk-cut-actions">
-<a class="jk-cut-wa" href="https://wa.me/6285156342553?text=Halo%20Jejak%20Karya%2C%20saya%20mau%20lihat%20demo%20lengkap%20template%20Blok%20Warna." rel="noopener" target="_blank">Minta demo lengkap</a>
-<a class="jk-cut-back" href="../../#template">Kembali ke katalog</a>
+
+<section class="feed-sec wrap" id="feed" aria-labelledby="judul-feed">
+<div class="section-head">
+<h2 class="condensed" id="judul-feed">Konten feed</h2>
+<div class="feed-nav"><button type="button" data-feed="-1" aria-label="Konten sebelumnya">←</button><button type="button" data-feed="1" aria-label="Konten berikutnya">→</button></div>
+</div>
+<div class="feed" tabindex="0" role="group" aria-label="Konten feed, geser ke samping">
+<article class="work"><button class="work-open" type="button" aria-label="Perbesar: Adidas Adizero Adios Pro 5"><img loading="lazy" src="assets/img/rilisan-adidas-adios-pro-5.jpg" width="1080" height="1440" alt="Sepatu lari merah Adidas di atas grid biru dengan judul rilisan"></button>
+<div class="work-cap"><h3>Adidas Adizero Adios Pro 5</h3><span class="tag">Rilisan</span><p>Sepatu merah di atas grid biru, lalu nama rilisannya jadi teks paling besar.</p></div></article>
+<article class="work"><button class="work-open" type="button" aria-label="Perbesar: On dan Mbappe"><img loading="lazy" src="assets/img/trivia-on-mbappe.jpg" width="1080" height="1440" alt="Sepatu bola di lapangan dengan balon teks kuning"></button>
+<div class="work-cap"><h3>On dan Mbappe</h3><span class="tag">Trivia</span><p>Lingkaran kecil memperlihatkan detail sepatu yang jadi bahan cerita.</p></div></article>
+<article class="work"><button class="work-open" type="button" aria-label="Perbesar: Perbandingan Hyperboost"><img loading="lazy" src="assets/img/ranking-hyperboost.jpg" width="1080" height="1440" alt="Tiga sepatu Hyperboost disusun dalam tiga baris"></button>
+<div class="work-cap"><h3>Perbandingan Hyperboost</h3><span class="tag">Perbandingan</span><p>Tiga sepatu, tiga baris, satu fungsi per baris. Selesai dibaca dalam sekali lihat.</p></div></article>
+<article class="work"><button class="work-open" type="button" aria-label="Perbesar: Timberland x Supreme"><img loading="lazy" src="assets/img/rilisan-timberland-supreme.jpg" width="1080" height="1440" alt="Sepatu bot Timberland x Supreme dipegang tangan"></button>
+<div class="work-cap"><h3>Timberland x Supreme</h3><span class="tag">Rilisan</span><p>Judulnya berupa pertanyaan, supaya orang ikut berpendapat di komentar.</p></div></article>
+<article class="work"><button class="work-open" type="button" aria-label="Perbesar: Event lari World Athletics"><img loading="lazy" src="assets/img/trivia-event-lari.jpg" width="1080" height="1440" alt="Kaki para pelari di jalan dengan balon teks kuning"></button>
+<div class="work-cap"><h3>Event lari World Athletics</h3><span class="tag">Trivia</span><p>Balon kuning yang sama dipakai di seluruh seri, jadi gampang dikenali di feed.</p></div></article>
+<article class="work"><button class="work-open" type="button" aria-label="Perbesar: Podium Pocari Sweat Run"><img loading="lazy" src="assets/img/ranking-pocari-sweat-run.jpg" width="1080" height="1440" alt="Tiga pelari podium 10K beserta sepatu dan catatan waktunya"></button>
+<div class="work-cap"><h3>Podium Pocari Sweat Run</h3><span class="tag">Ranking</span><p>Foto pelari di kiri, sepatunya di kanan, catatan waktunya di tengah.</p></div></article>
+<article class="work"><button class="work-open" type="button" aria-label="Perbesar: Andre Anthony Walter"><img loading="lazy" src="assets/img/rilisan-andre-anthony-walter.jpg" width="1080" height="1440" alt="Empat model dengan gaya aktivitas luar ruang yang berbeda"></button>
+<div class="work-cap"><h3>Andre Anthony Walter</h3><span class="tag">Rilisan</span><p>Foto dibiarkan lapang di atas, judul besar menutup bagian bawah.</p></div></article>
+<article class="work"><button class="work-open" style="aspect-ratio:4/5" type="button" aria-label="Perbesar: Podium UTMB 2026"><img loading="lazy" src="assets/img/ranking-utmb-2026.jpg" width="1080" height="1350" alt="Tiga pelari podium UTMB beserta sepatu dan catatan waktunya"></button>
+<div class="work-cap"><h3>Podium UTMB 2026</h3><span class="tag">Ranking</span><p>Susunan kartunya sama dengan seri ranking lain, jadi tinggal ganti isi.</p></div></article>
+<article class="work"><button class="work-open" type="button" aria-label="Perbesar: Deretan toko ngaco"><img loading="lazy" src="assets/img/trivia-toko-ngaco.jpg" width="1080" height="1440" alt="Orang di depan rak sepatu, matanya disamarkan, dengan balon teks kuning"></button>
+<div class="work-cap"><h3>Deretan toko ngaco</h3><span class="tag">Trivia</span><p>Judul di balon kuning jadi hal pertama yang dibaca.</p></div></article>
+</div>
+</section>
+
+<section class="bedah" id="bedah" aria-labelledby="judul-bedah">
+<div class="wrap">
+<h2 class="condensed" id="judul-bedah">Bedah satu thumbnail</h2>
+<div class="bedah-grid">
+<div class="lens"><div class="lens-in"><img src="assets/img/thumb-ortuseight-hyperblast-3-0.jpg" width="1280" height="720" alt="Thumbnail Hyperblast 3.0 yang diperbesar per bagian">
+<span class="pin" style="left:64%;top:43%">1</span><span class="pin" style="left:42%;top:80%">2</span><span class="pin" style="left:20%;top:28%">3</span><span class="pin" style="left:34%;top:88%">4</span>
+</div></div>
+<ol class="steps">
+<li><button type="button" aria-pressed="false" data-x="60" data-y="29" data-s="1.7"><b>Tali sepatu menimpa judul</b><span>Teks dan sepatu jadi satu ruang, tidak seperti tempelan.</span></button></li>
+<li><button type="button" aria-pressed="false" data-x="42" data-y="72" data-s="1.7"><b>Sepatu keluar dari panel</b><span>Ujungnya melewati garis putih, jadi mata jatuh ke produk dulu.</span></button></li>
+<li><button type="button" aria-pressed="false" data-x="18" data-y="27" data-s="2.1"><b>Proses bedah jadi pancingan</b><span>Sepatu yang dibelah bikin orang penasaran sama isinya.</span></button></li>
+<li><button type="button" aria-pressed="false" data-x="18" data-y="78" data-s="2.1"><b>Teks pakai bahasa penonton</b><span>“Segini doang??” terdengar seperti komentar, bukan slogan.</span></button></li>
+</ol>
 </div>
 </div>
-</section></main>
-<!-- ===================== KONTAK (blok warna) ===================== -->
-<!-- Jendela untuk menampilkan video, gambar, atau tulisan -->
-<dialog aria-labelledby="viewer-title" class="viewer">
-<div class="viewer-bar">
-<h2 id="viewer-title"></h2>
-<button aria-label="Tutup" class="viewer-close">Tutup</button>
+</section>
+
+<section class="akhir" id="cuplikan" aria-labelledby="judul-akhir">
+<div class="wrap">
+<h2 class="condensed" id="judul-akhir">Bayangin ini isinya karyamu.</h2>
+<p>Ini baru cuplikan template Blok Warna. Versi lengkapnya punya bagian tentang, dan kontak. Bedah desain sudah termasuk, penjelasannya kamu isi sendiri.</p>
+<p>Contoh ini menampilkan 12 karya. Paket Template memuat sampai 8 karya.</p>
+<div class="actions"><a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/6285156342553?text=Halo%20Jejak%20Karya%2C%20saya%20mau%20lihat%20demo%20lengkap%20template%20Blok%20Warna.">Minta demo lengkap</a><a class="btn" href="../../#template">Kembali ke katalog</a></div>
 </div>
-<div class="viewer-body"></div>
+</section>
+</main>
+
+<dialog class="viewer" aria-labelledby="viewer-title">
+<div class="viewer-bar"><h2 id="viewer-title"></h2><div class="viewer-nav"><button type="button" data-go="-1">Sebelumnya</button><button type="button" data-go="1">Berikutnya</button><button type="button" class="tutup">Tutup</button></div></div>
+<div class="viewer-body"><img alt=""></div>
 </dialog>
-<script src="assets/js/main.js"></script>
-<!-- Badge demo Jejak Karya -->
-<a class="jk-badge" href="../../" title="Template ini milik Jejak Karya"><span aria-hidden="true" class="jk-dot"></span>Cuplikan template oleh <b>Jejak Karya</b></a>
-<style>
-    .jk-badge {
-      position: fixed; z-index: 9999;
-      left: calc(14px + env(safe-area-inset-left, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 14px; border-radius: 999px;
-      background: rgba(20, 24, 38, 0.92); color: #fff;
-      font: 500 12.5px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
-      text-decoration: none; box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    }
-    .jk-badge b { font-weight: 700; }
-    .jk-badge:hover { background: #2846d8; }
-    .jk-badge:focus-visible { outline: 2px solid #ffcf4a; outline-offset: 2px; }
-    .jk-dot { width: 8px; height: 8px; border-radius: 50%; background: #ffcf4a; }
-    @media print { .jk-badge { display: none; } }
-  </style>
+<script src="assets/js/hidup.js"></script>
 <!-- Statistik pengunjung (GoatCounter, tanpa cookie) -->
 <script async="" data-goatcounter="https://jejakkarya.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'klik-whatsapp'+location.pathname,title:'Klik WhatsApp',event:true});});</script>
