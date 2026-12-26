@@ -95,7 +95,7 @@
       '- Tarif minimum per jam: ' + rp(last.hour) + '\n' +
       '- Tarif per hari: ' + rp(last.day) + '\n' +
       '- ' + last.pname + ' (' + String(last.phours).replace('.', ',') + ' jam): ' + rp(last.project) + '\n' +
-      'Hitung punyamu: jejakkarya.github.io/kalkulator-tarif/';
+      'Hitung punyamu: jejakkarya.com/kalkulator-tarif/';
     var done = function (ok) { $('copied').textContent = ok ? 'Tersalin.' : 'Tidak bisa menyalin otomatis. Pilih teks hasil secara manual.'; setTimeout(function () { $('copied').textContent = ''; }, 2500); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); });
     else done(false);
