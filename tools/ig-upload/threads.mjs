@@ -137,8 +137,24 @@ async function main() {
     const L = parseLanjut(row.v[13]) || { prev: "", done: 1, first: "", coba: 0 };
     coba = L.coba;
     firstId = L.first || (recent.find(m => norm(m.text) === norm(posts[0])) || {}).id || null;
+    // Post pertama bisa udah ketimbun lebih dari 50 post: cari mundur sampai ±500 post.
+    if (!firstId) {
+      let after = "";
+      for (let pg = 0; pg < 10 && !firstId; pg++) {
+        const res = await th("GET", "/me/threads", { fields: "id,text", limit: "50", ...(after ? { after } : {}) });
+        firstId = ((res.data || []).find(m => norm(m.text) === norm(posts[0])) || {}).id || null;
+        after = res.paging && res.paging.cursors && res.paging.cursors.after;
+        if (!after || !(res.data || []).length) break;
+      }
+    }
     done = L.done || 1; prev = L.prev || (done === 1 ? firstId : null);
-    if (!firstId || !prev) { await logRow(id, judul, "Gagal", "Utas sebagian: post terakhir yang tayang nggak ketemu, lanjutin manual."); throw new Error(`${id}: nggak bisa nemu post terakhir buat dilanjutin.`); }
+    if (!firstId || !prev) {
+      // Jangan dicoba terus tiap jalan: tandai buat dicek manual biar nggak gagal berulang.
+      await setRow(row.r, "J", "J", ["Perlu dicek"]);
+      await logRow(id, judul, "Gagal", "Utas sebagian: post terakhir yang tayang nggak ketemu. Status jadi 'Perlu dicek', lanjutin manual.");
+      log(`${id}: post terakhir nggak ketemu, ditandai Perlu dicek.`);
+      return;
+    }
     log(`Lanjutin utas ${id} dari post ${done + 1}/${posts.length}`);
   }
   // Cegah dobel: kalau post pertama udah ada di akun, anggap udah tayang.
