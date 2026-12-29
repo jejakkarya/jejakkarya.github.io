@@ -64,6 +64,9 @@
     Object.keys(LABELS).forEach(function (k) { data[k] = val(k); });
     if (data.link && !/^https?:\/\//.test(data.link)) data.link = 'https://' + data.link;
 
+    // Hitung di GoatCounter: pendaftar promo yang berhasil isi form.
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'daftar-promo', title: 'Kirim form promo', event: true });
+
     if (!ENDPOINT) {
       var lines = ['Halo Jejak Karya, saya mau daftar promo tahun baru (3 portofolio gratis).', ''];
       Object.keys(LABELS).forEach(function (k) { if (data[k]) lines.push(LABELS[k] + ': ' + data[k]); });
